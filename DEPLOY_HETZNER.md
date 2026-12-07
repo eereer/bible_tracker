@@ -5,7 +5,7 @@ This app includes a built-in Node 24 + SQLite backend with salted `scrypt` passw
 ## 1. Copy the project to your Hetzner server
 
 ```bash
-rsync -av --exclude node_modules --exclude dist --exclude dist-server --exclude data ./ root@YOUR_SERVER_IP:/opt/bible-tracker
+rsync -av --exclude node_modules --exclude dist --exclude dist-server --exclude '/data' ./ root@YOUR_SERVER_IP:/opt/bible-tracker
 cd /opt/bible-tracker
 ```
 

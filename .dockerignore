@@ -1,0 +1,10 @@
+node_modules
+dist
+dist-server
+.env
+/data
+*.db
+*.db-wal
+*.db-shm
+*.tsbuildinfo
+.git
