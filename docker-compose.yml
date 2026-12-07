@@ -1,0 +1,22 @@
+services:
+  bible-tracker:
+    build: .
+    container_name: selah-bible-tracker
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      HOST: 0.0.0.0
+      DB_PATH: /data/bible-tracker.db
+      PASSWORD_PEPPER: ${PASSWORD_PEPPER:?Set PASSWORD_PEPPER in .env}
+      HIBP_CHECK_ENABLED: ${HIBP_CHECK_ENABLED:-true}
+      TRUST_PROXY: "true"
+      COOKIE_SECURE: ${COOKIE_SECURE:-true}
+      ALLOWED_ORIGIN: ${ALLOWED_ORIGIN:-}
+    volumes:
+      - bible_tracker_data:/data
+
+volumes:
+  bible_tracker_data:
